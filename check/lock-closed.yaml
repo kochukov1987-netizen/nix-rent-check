@@ -1,0 +1,14 @@
+# new start: the rental is closed; a wrong face does not open it
+appId: com.nixmotorentphuket.app
+---
+- launchApp: { stopApp: true }
+- waitForAnimationToEnd: { timeout: 15000 }
+- tapOn: { text: "Bike", optional: true }
+- extendedWaitUntil: { visible: "My rental.*", timeout: 60000 }
+- tapOn: "My rental.*"
+- extendedWaitUntil: { visible: "Your rental is locked", timeout: 15000 }
+- takeScreenshot: l3-closed
+- tapOn: "Unlock"
+- waitForAnimationToEnd: { timeout: 5000 }
+- takeScreenshot: l4-wrong
+- assertNotVisible: ".*Demo account.*"

@@ -1,0 +1,15 @@
+appId: com.nixmotorentphuket.app
+---
+- runFlow: open.yaml
+- scrollUntilVisible: { element: "Photos", direction: DOWN, centerElement: true }
+- tapOn: "Camera"
+- tapOn: { text: "(Allow|OK)", optional: true }
+- waitForAnimationToEnd: { timeout: 4000 }
+- takeScreenshot: p0-camera-ios-simulator
+- tapOn: { text: "(OK|Cancel)", optional: true }
+- tapOn: "Photos"
+- waitForAnimationToEnd: { timeout: 8000 }
+- takeScreenshot: p1-gallery
+- tapOn: { text: "Photo,.*", index: 0 }
+- tapOn: { text: "(Add|Done|Choose)", optional: true }
+- runFlow: finish.yaml

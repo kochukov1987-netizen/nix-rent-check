@@ -1,0 +1,15 @@
+# catalogue -> first free unit -> booking form
+appId: com.nixmotorentphuket.app
+---
+- launchApp: { clearState: true, permissions: { all: deny } }
+- extendedWaitUntil: { visible: ".*Choose your ride.*", timeout: 60000 }
+- tapOn: "Bike"
+- extendedWaitUntil: { visible: ".*Choose your dates.*", timeout: 60000 }
+- tapOn: ".*Choose your dates.*"
+- tapOn: "14 days"
+- tapOn: "Show.*"
+- waitForAnimationToEnd: { timeout: 12000 }
+- tapOn: { text: ".* 20[0-9][0-9], Free from.*", index: 0 }
+- waitForAnimationToEnd: { timeout: 12000 }
+- tapOn: "Book"
+- extendedWaitUntil: { visible: "Your booking", timeout: 20000 }

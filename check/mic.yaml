@@ -1,0 +1,8 @@
+appId: com.nixmotorentphuket.app
+---
+- tapOn: "Chat.*"
+- tapOn: "I agree, start"
+- tapOn: "Dictate"
+- tapOn: { text: "(OK|Allow|While using the app)", optional: true }
+- tapOn: { text: "(OK|Allow)", optional: true }
+- takeScreenshot: m1-dictation

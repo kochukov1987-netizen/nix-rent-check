@@ -1,0 +1,7 @@
+# the right face opens it
+appId: com.nixmotorentphuket.app
+---
+- tapOn: { text: "(Try Face ID Again|Try Again)", optional: true }
+- tapOn: { text: "Unlock", optional: true }
+- extendedWaitUntil: { visible: ".*Demo account.*", timeout: 30000 }
+- takeScreenshot: l5-open

@@ -1,0 +1,26 @@
+# passport is in the form: name, test phone (the server writes nothing for it), consents, send
+appId: com.nixmotorentphuket.app
+---
+- extendedWaitUntil: { visible: "Change photo", timeout: 30000 }
+- takeScreenshot: p2-passport-in-form
+- scrollUntilVisible: { element: "About you", direction: UP }
+- tapOn: { text: "Full name", index: 1, optional: true }
+- tapOn: { text: "Ivan Petrov", optional: true }
+- inputText: "Test Specimen"
+- hideKeyboard: { optional: true }
+- tapOn: { text: "Phone or WhatsApp", index: 1, optional: true }
+- inputText: "+66999990001"
+- hideKeyboard: { optional: true }
+- tapOn: { text: "About you", optional: true }
+- takeScreenshot: p3-about
+- scrollUntilVisible: { element: "I agree that an AI service.*", direction: DOWN, centerElement: true }
+- tapOn: "I agree that an AI service.*"
+- scrollUntilVisible: { element: "I accept the rental terms.*", direction: DOWN, centerElement: true }
+- tapOn: "I accept the rental terms.*"
+- takeScreenshot: p4-consents
+- scrollUntilVisible: { element: "Book now", direction: DOWN }
+- tapOn: "Book now"
+- extendedWaitUntil: { visible: ".*(You.re booked|Request received|The check|Not sent|Enter|Tick|Add a passport).*", timeout: 100000 }
+- waitForAnimationToEnd: { timeout: 5000 }
+- takeScreenshot: p5-result
+- assertVisible: ".*You.re booked.*"

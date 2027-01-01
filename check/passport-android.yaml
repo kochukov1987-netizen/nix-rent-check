@@ -1,0 +1,15 @@
+appId: com.nixmotorentphuket.app
+---
+- runFlow: open.yaml
+- scrollUntilVisible: { element: "Photos", direction: DOWN, centerElement: true }
+- tapOn: "Camera"
+- takeScreenshot: p0-permission
+- tapOn: { text: "While using the app", optional: true }
+- waitForAnimationToEnd: { timeout: 8000 }
+- tapOn: { text: "(NEXT|Next)", optional: true }
+- takeScreenshot: p1-camera
+- tapOn: { id: ".*shutter_button.*" }
+- extendedWaitUntil: { visible: { id: ".*done_button.*" }, timeout: 20000 }
+- takeScreenshot: p1-shot
+- tapOn: { id: ".*done_button.*" }
+- runFlow: finish.yaml
