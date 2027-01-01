@@ -17,7 +17,8 @@ appId: com.nixmotorentphuket.app
 - takeScreenshot: p4-consents
 - scrollUntilVisible: { element: "Book now", direction: DOWN }
 - tapOn: "Book now"
-- extendedWaitUntil: { visible: ".*(You.re booked|Request received|The check|Not sent|Enter|Tick|Add a passport).*", timeout: 100000 }
+- extendedWaitUntil: { visible: ".*(You.re booked|Please confirm you are human|Request received|The check|Not sent|Enter|Tick|Add a passport).*", timeout: 100000 }
 - waitForAnimationToEnd: { timeout: 5000 }
 - takeScreenshot: p5-result
-- assertVisible: ".*You.re booked.*"
+# the human check is for people: the script stops there and never presses it
+- assertVisible: ".*(You.re booked|Please confirm you are human).*"

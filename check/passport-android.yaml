@@ -24,6 +24,6 @@ appId: com.nixmotorentphuket.app
 - tapOn: "Photos"
 - waitForAnimationToEnd: { timeout: 8000 }
 - takeScreenshot: p1c-gallery
-- tapOn: { text: "(Photo|Media item).*", index: 0 }
+- tapOn: { point: "16%,34%" }
 - tapOn: { text: "(Add|Done|Choose).*", optional: true }
 - runFlow: finish.yaml
