@@ -11,5 +11,8 @@ appId: com.nixmotorentphuket.app
 - waitForAnimationToEnd: { timeout: 12000 }
 - tapOn: { text: ".* 20[0-9][0-9], Free from.*", index: 0 }
 - waitForAnimationToEnd: { timeout: 12000 }
+- tapOn: "14 days"
+- waitForAnimationToEnd: { timeout: 9000 }
+- takeScreenshot: p00-price
 - tapOn: "Book"
 - extendedWaitUntil: { visible: "Your booking", timeout: 20000 }
