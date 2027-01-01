@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 cd check; mkdir -p ../shots; RC=0; adb install -r ../app.apk; adb logcat -c
 t(){ echo "== $1"; maestro test $1.yaml || { RC=1; echo "FAIL $1"; adb exec-out screencap -p > ../shots/zz-$1.png; }; }
+adb push passport-specimen.jpg /sdcard/Pictures/specimen.jpg; adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Pictures/specimen.jpg; adb shell content call --uri content://media --method scan_volume --arg external_primary; sleep 3
 t passport-android
 # fingerprint: PIN, then enrol through the system settings
 adb shell locksettings set-pin 1111; adb shell am start -a android.settings.FINGERPRINT_ENROLL; sleep 4

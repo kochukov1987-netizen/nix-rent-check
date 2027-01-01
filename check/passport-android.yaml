@@ -14,4 +14,16 @@ appId: com.nixmotorentphuket.app
 - extendedWaitUntil: { visible: { id: ".*done_button.*" }, timeout: 20000 }
 - takeScreenshot: p1-shot
 - tapOn: { id: ".*done_button.*" }
+# the virtual camera films a room: the app must refuse it, then the specimen comes from the gallery
+- extendedWaitUntil: { visible: "Change photo", timeout: 120000 }
+- scrollUntilVisible: { element: ".*does not look like the passport.*", direction: DOWN, timeout: 90000 }
+- takeScreenshot: p1b-refused
+- scrollUntilVisible: { element: "Change photo", direction: UP }
+- tapOn: "Change photo"
+- scrollUntilVisible: { element: "Photos", direction: DOWN }
+- tapOn: "Photos"
+- waitForAnimationToEnd: { timeout: 8000 }
+- takeScreenshot: p1c-gallery
+- tapOn: { text: "(Photo|Media item).*", index: 0 }
+- tapOn: { text: "(Add|Done|Choose).*", optional: true }
 - runFlow: finish.yaml
