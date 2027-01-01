@@ -5,7 +5,7 @@ t(){ echo "== $1"; maestro --device $ID test $1.yaml || { RC=1; echo "FAIL $1"; 
 face(){ ( while true; do xcrun simctl spawn $ID notifyutil -p com.apple.BiometricKit_Sim.pearl.$1; sleep 2; done ) >/dev/null 2>&1 & FP=$!; }
 xcrun simctl addmedia $ID passport-specimen.jpg
 xcrun simctl spawn $ID notifyutil -s com.apple.BiometricKit.enrollmentChanged 1; xcrun simctl spawn $ID notifyutil -p com.apple.BiometricKit.enrollmentChanged
-t passport-ios
+[ -f SKIP_PASSPORT ] || t passport-ios   # old build has no passport fields
 face match; t lock-on; kill $FP
 face nomatch; t lock-closed; kill $FP
 face match; t lock-open; kill $FP

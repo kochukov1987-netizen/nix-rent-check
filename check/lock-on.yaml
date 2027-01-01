@@ -16,7 +16,8 @@ appId: com.nixmotorentphuket.app
 - extendedWaitUntil: { visible: ".*Demo account.*", timeout: 60000 }
 - takeScreenshot: l1-signed-in
 - tapOn: "More.*"
-- tapOn: "Biometric lock"
+- runFlow: { when: { platform: Android }, commands: [ { tapOn: "Biometric lock" } ] }
+- runFlow: { when: { platform: iOS }, commands: [ { tapOn: { point: "88%,30%" } } ] }
 - tapOn: { text: "(OK|Allow)", optional: true }
 - waitForAnimationToEnd: { timeout: 9000 }
 - takeScreenshot: l2-lock-on
