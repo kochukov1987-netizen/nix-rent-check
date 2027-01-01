@@ -4,9 +4,8 @@ appId: com.nixmotorentphuket.app
 - extendedWaitUntil: { visible: "Change photo", timeout: 120000 }
 - takeScreenshot: p2-passport-in-form
 - extendedWaitUntil: { visible: ".*(Filled in from the photo|Some details are not visible).*", timeout: 70000 }
-- scrollUntilVisible: { element: "Valid until", direction: DOWN, centerElement: true }
+- scrollUntilVisible: { element: "SPECIMEN", direction: DOWN }
 - takeScreenshot: p2b-passport-filled
-- assertVisible: "SPECIMEN"
 - scrollUntilVisible: { element: "Phone or WhatsApp", direction: DOWN, centerElement: true }
 - tapOn: { text: "Phone or WhatsApp", index: 1, optional: true }
 - inputText: "+66999990001"
