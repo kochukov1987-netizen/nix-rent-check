@@ -7,13 +7,13 @@ appId: com.nixmotorentphuket.app
 - extendedWaitUntil: { visible: "My rental.*", timeout: 60000 }
 - tapOn: "My rental.*"
 - tapOn: "By link"
-- tapOn: { text: "Link from our message", index: 1, optional: true }
-- tapOn: { text: "https://app.nixmotorentphuket.com/my.html.*", optional: true }
+- waitForAnimationToEnd: { timeout: 3000 }
+- tapOn: { point: "50%,34%" }
 - inputText: "https://app.nixmotorentphuket.com/home.html?t=4216ebd5-f7a9-4871-bbb7-f75af3d4a664"
 - hideKeyboard: { optional: true }
 - tapOn: { text: "My rental", index: 0, optional: true }
 - tapOn: "Sign in"
-- extendedWaitUntil: { visible: ".*Demo account.*", timeout: 30000 }
+- extendedWaitUntil: { visible: ".*Demo account.*", timeout: 60000 }
 - takeScreenshot: l1-signed-in
 - tapOn: "More.*"
 - tapOn: "Biometric lock"

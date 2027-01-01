@@ -1,6 +1,8 @@
 appId: com.nixmotorentphuket.app
 ---
 - runFlow: open.yaml
+- scrollUntilVisible: { element: "I agree that an AI service.*", direction: DOWN, centerElement: true }
+- tapOn: "I agree that an AI service.*"
 - scrollUntilVisible: { element: "Photos", direction: DOWN, centerElement: true }
 - tapOn: "Camera"
 - takeScreenshot: p0-permission
